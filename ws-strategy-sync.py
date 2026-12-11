@@ -27,11 +27,15 @@ import argparse
 from pathlib import Path
 
 
+class RunLimitReached(Exception):
+    """The configured run time limit has expired."""
+
+
 def remaining_time(deadline):
     """Return the time left in the current startup or response phase."""
     remaining = deadline - monotonic()
     if remaining <= 0:
-        raise RuntimeError("Operation timed out")
+        raise RunLimitReached("Operation timed out")
     return remaining
 
 
@@ -78,7 +82,7 @@ if __name__ == "__main__":
     parser.add_argument("--token", required=True, help="Order-entry token shown in Titan Profile configuration")
     parser.add_argument("--schemas", type=Path, default=Path(__file__).resolve().parent,
                         help="Schema directory (default: the directory containing this script)")
-    parser.add_argument("--timeout", type=float, default=30,
+    parser.add_argument("--timeout", type=float, default=100,
                         help="Seconds allowed for startup and, separately, order responses (default: 30)")
     parser.add_argument("--tls", action="store_true", help="Use WSS and HTTPS through a TLS endpoint")
     args = parser.parse_args()
@@ -305,6 +309,12 @@ if __name__ == "__main__":
             elif session.which() == "failed":
                 raise RuntimeError("Fill model rejected an order request")
         print("Done", flush=True)
+
+    except RunLimitReached:
+        print(f"Shutting down after {args.timeout} seconds")
+    except ws.WebSocketTimeoutException as error:
+        if monotonic() >= deadline:
+            print(f"Shutting down after {args.timeout} seconds")
 
     finally:
         wsc.close()

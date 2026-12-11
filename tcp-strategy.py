@@ -65,11 +65,15 @@ def usable_quotes(fields):
     return quotes
 
 
+class RunLimitReached(Exception):
+    """The configured run time limit has expired."""
+
+
 def remaining_time(deadline):
     """Return the remaining phase budget or stop when it has expired."""
     remaining = deadline - time.monotonic()
     if remaining <= 0:
-        raise RuntimeError("Operation timed out")
+        raise RunLimitReached("Operation timed out")
     return remaining
 
 
@@ -277,7 +281,12 @@ async def main(args):
             # --timeout bounds the response wait after the complete batch is written.
             deadline = time.monotonic() + args.timeout
             print(f"Placed {len(pending)} orders using live prices", flush=True)
+    except RunLimitReached:
+        print(f"Shutting down after {args.timeout} seconds")
     except asyncio.TimeoutError as error:
+        if time.monotonic() >= deadline:
+            print(f"Shutting down after {args.timeout} seconds")
+            return
         raise RuntimeError("Operation timed out") from error
     finally:
         # Stop pending reader tasks before closing both sockets.
@@ -305,7 +314,7 @@ if __name__ == "__main__":
     parser.add_argument("--token", required=True, help="Order-entry token shown in Titan Profile configuration")
     parser.add_argument("--schemas", type=Path, default=Path(__file__).resolve().parent,
                         help="Schema directory (default: the directory containing this script)")
-    parser.add_argument("--timeout", type=float, default=30,
+    parser.add_argument("--timeout", type=float, default=100,
                         help="Seconds allowed for startup and, separately, order responses (default: 30)")
     args = parser.parse_args()
     try:
