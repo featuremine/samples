@@ -1,14 +1,13 @@
 # Copyright (c) 2026 Featuremine. All rights reserved.
 #
-# Featuremine Proprietary - Restricted Use.
+# This file is subject to the Featuremine Proprietary License
+# in the LICENSE file at the repository root.
 #
-# This file is not covered by the repository's MIT License.
-# Use, copying, and modification are permitted only for use with local
-# Featuremine Titan or Featuremine-owned hosted services. Retain this
-# license and all original notices. Sharing and redistribution require
-# prior written authorization from Featuremine.
-#
-# See LICENSE-RESTRICTED for the complete license terms.
+# Use, copying, and modification are permitted solely for use with
+# Featuremine Titan running locally or Featuremine-owned hosted services.
+# Retain all original copyright, license, ownership, and proprietary notices.
+# Sharing and redistribution require prior explicit written authorization
+# from Featuremine. See LICENSE for the complete terms.
 
 @0xdb1a5666ec41faea;
 

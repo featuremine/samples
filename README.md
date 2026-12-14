@@ -8,7 +8,7 @@ You can request the latest Titan package from the Featuremine team at [www.featu
 
 ## Run a strategy
 
-The sample strategies in this repository may be used and modified only for use with local Featuremine Titan or Featuremine-owned hosted services, under the [proprietary license](LICENSE-RESTRICTED).
+The sample strategies in this repository may be used and modified only for use with local Featuremine Titan or Featuremine-owned hosted services, under the [proprietary license](LICENSE).
 
 ### Prepare the sample
 
@@ -166,11 +166,11 @@ either deadline.
 
 ## License
 
-This repository is licensed under the [MIT License](LICENSE),
-except for files that explicitly specify a different license in their headers.
+The third-party files `c.capnp`, `c++.capnp`, and `go.capnp` retain the MIT
+license notices included in those files.
 
 Files marked as Featuremine Proprietary are covered by the
-[Featuremine Proprietary License](LICENSE-RESTRICTED). It permits use, copying,
+[Featuremine Proprietary License](LICENSE). It permits use, copying,
 and modification solely for use with local Featuremine Titan or
 Featuremine-owned hosted services. Original and modified copies must retain
 this license and all original notices. Sharing and redistribution require
