@@ -1,4 +1,5 @@
-msgpack==1.0.3
-pycapnp==2.0.0
+msgpack==1.1.2; python_version < "3.10"
+msgpack==1.2.4; python_version >= "3.10"
+pycapnp==2.3.0
 requests>=2.31,<3
 websocket-client==1.8.0
